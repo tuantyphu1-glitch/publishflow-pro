@@ -42,16 +42,21 @@ description: >
   # Kiểm tra chunks (trục, độ dài, speed_hint liền kề) mà không gọi TTS
   python3 scripts/render_tvt_voice.py tvt_chunks.json --check
 
-  # Render toàn bộ (mặc định edge-tts, giọng nam vi-VN-NamMinhNeural, miễn phí)
-  python3 scripts/render_tvt_voice.py tvt_chunks.json --out out/
+  # Render toàn bộ bằng VoxCPM2 (engine chính của kênh, giọng miền Nam clone từ file mẫu)
+  python3 scripts/render_tvt_voice.py tvt_chunks.json --out out/ \
+    --prompt-wav giong_mau_mien_nam.wav --prompt-text "Lời chính xác của file mẫu"
 
   # Chỉ render lại chunk lỗi rồi ghép lại
-  python3 scripts/render_tvt_voice.py tvt_chunks.json --out out/ --only-ids c03,c07
+  python3 scripts/render_tvt_voice.py tvt_chunks.json --out out/ --only-ids c03,c07 \
+    --prompt-wav giong_mau_mien_nam.wav --prompt-text "Lời chính xác của file mẫu"
 
-  # Dùng ElevenLabs (cần biến môi trường ELEVENLABS_API_KEY)
+  # Dự phòng: edge-tts hoặc ElevenLabs (cần ELEVENLABS_API_KEY)
+  python3 scripts/render_tvt_voice.py tvt_chunks.json --provider edge
   python3 scripts/render_tvt_voice.py tvt_chunks.json --provider elevenlabs --voice <voice_id>
   ```
-- `speed_hint` nhận `slow` (0.92) | `steady` (0.97) | `normal` (1.0) | `push` (1.06) | `fast` (1.1) hoặc số thực.
+- **Giọng kênh:** TVT Tư Duy dùng **VoxCPM2, giọng miền Nam Việt Nam**. Luôn render bằng `--provider voxcpm` (mặc định) với cùng một file giọng mẫu cho mọi tập để giọng đồng nhất. Model lấy từ `--voxcpm-model` hoặc biến `VOXCPM_MODEL` (mặc định `openbmb/VoxCPM2`, có thể trỏ tới thư mục model trên máy). Tinh chỉnh bằng `--cfg` (mặc định 2.0) và `--steps` (mặc định 10).
+- `tts_text` viết theo cách đọc miền Nam khi cần phiên âm (vd: tên riêng nước ngoài), để VoxCPM2 không đọc lệch giọng mẫu.
+- `speed_hint` (VoxCPM2 không có tham số tốc độ, script dùng `atempo` của ffmpeg) nhận `slow` (0.92) | `steady` (0.97) | `normal` (1.0) | `push` (1.06) | `fast` (1.1) hoặc số thực.
 - `tts_text` được phép chứa `[NGẮT 750ms]`: script cắt câu tại đó và chèn đúng khoảng lặng. Các thẻ khác (`[NHẤN]`, `[NHỊP]`, `[HẠ TÔNG]`) bị loại khỏi lời đọc.
 - Kết quả: `out/chunks/<id>.wav` cho từng đoạn, `out/tvt_voice_master.wav` và `.mp3` đã chuẩn hóa `-14 LUFS` (loudnorm 2 lượt, true peak -1 dBTP). Trường `status` trong JSON được cập nhật `rendered` / `error`.
 - `examples/tvt_chunks_buffett.json` — mẫu 4 trục cho Warren Buffett để thử pipeline.

@@ -2,7 +2,7 @@
 """Batch TTS + FFmpeg pipeline cho chuỗi Danh nhân kênh TVT Tư Duy.
 
 - Đọc tvt_chunks.json, kiểm tra theo checklist của skill tvt-tu-duy-voice.
-- Render từng chunk bằng TTS (edge-tts | elevenlabs | dummy), áp speed_hint,
+- Render từng chunk bằng TTS (voxcpm | edge-tts | elevenlabs | dummy), áp speed_hint,
   hỗ trợ thẻ [NGẮT 750ms] ngay trong tts_text.
 - --only-ids render lại đúng chunk lỗi, sau đó ghép toàn bộ & chuẩn hóa -14 LUFS.
 """
@@ -101,6 +101,28 @@ def validate(chunks: list[dict]) -> list[str]:
 
 
 # ---------------------------------------------------------------- TTS providers
+_VOX = None
+
+
+def tts_voxcpm(text: str, out_wav: Path, args) -> None:
+    """VoxCPM2 — engine giọng chính của kênh (clone giọng miền Nam từ file mẫu)."""
+    global _VOX
+    try:
+        from voxcpm import VoxCPM
+        import soundfile as sf
+    except ImportError:
+        raise RuntimeError("Chưa có voxcpm. Cài: pip install voxcpm soundfile")
+    if _VOX is None:
+        print(f"  … nạp model {args.voxcpm_model} (lần đầu sẽ hơi lâu)")
+        _VOX = VoxCPM.from_pretrained(args.voxcpm_model)
+    kw = dict(text=text, cfg_value=args.cfg, inference_timesteps=args.steps)
+    if args.prompt_wav:
+        kw.update(prompt_wav_path=str(args.prompt_wav), prompt_text=args.prompt_text)
+    wav = _VOX.generate(**kw)
+    sr = getattr(getattr(_VOX, "tts_model", None), "sample_rate", 16000)
+    sf.write(str(out_wav), wav, sr)
+
+
 def tts_edge(text: str, out_mp3: Path, voice: str, rate_pct: int) -> None:
     exe = shutil.which("edge-tts")
     if not exe:
@@ -185,8 +207,11 @@ def render_chunk(c: dict, args, chunk_dir: Path, tmp: Path) -> Path:
     tempo = speed_value(c.get("speed_hint"))
     parts = []
     for k, (text, pause) in enumerate(split_segments(c["tts_text"])):
-        raw = tmp / f"{c['id']}_{k}.mp3"
-        if args.provider == "edge":
+        raw = tmp / f"{c['id']}_{k}_raw.{'wav' if args.provider == 'voxcpm' else 'mp3'}"
+        if args.provider == "voxcpm":
+            tts_voxcpm(text, raw, args)
+            seg_tempo = tempo
+        elif args.provider == "edge":
             # edge-tts tự đổi tốc độ, không cần atempo
             tts_edge(text, raw, args.voice or "vi-VN-NamMinhNeural", round((tempo - 1) * 100))
             seg_tempo = 1.0
@@ -212,7 +237,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("chunks", type=Path, help="đường dẫn tvt_chunks.json")
     ap.add_argument("--out", type=Path, default=Path("out"))
-    ap.add_argument("--provider", choices=("edge", "elevenlabs", "dummy"), default="edge")
+    ap.add_argument("--provider", choices=("voxcpm", "edge", "elevenlabs", "dummy"), default="voxcpm")
+    ap.add_argument("--prompt-wav", type=Path, default=None, help="voxcpm: file giọng mẫu miền Nam (wav 5–20 giây)")
+    ap.add_argument("--prompt-text", default="", help="voxcpm: lời chính xác của file giọng mẫu")
+    ap.add_argument("--voxcpm-model", default=os.environ.get("VOXCPM_MODEL", "openbmb/VoxCPM2"),
+                    help="voxcpm: id HuggingFace hoặc thư mục model trên máy")
+    ap.add_argument("--cfg", type=float, default=2.0, help="voxcpm: cfg_value")
+    ap.add_argument("--steps", type=int, default=10, help="voxcpm: inference_timesteps")
     ap.add_argument("--voice", default="", help="edge: tên giọng (mặc định vi-VN-NamMinhNeural); elevenlabs: voice_id")
     ap.add_argument("--model", default="eleven_multilingual_v2", help="model ElevenLabs")
     ap.add_argument("--only-ids", default="", help="danh sách id cách nhau dấu phẩy, chỉ render lại các chunk này")
@@ -224,6 +255,13 @@ def main() -> int:
     if not shutil.which("ffmpeg"):
         print("Thiếu ffmpeg trong PATH.", file=sys.stderr)
         return 2
+    if args.provider == "voxcpm" and not args.check:
+        if not args.prompt_wav or not args.prompt_text:
+            print("VoxCPM cần --prompt-wav và --prompt-text để giữ đúng giọng miền Nam của kênh.", file=sys.stderr)
+            return 2
+        if not args.prompt_wav.exists():
+            print(f"Không thấy file giọng mẫu: {args.prompt_wav}", file=sys.stderr)
+            return 2
     data = json.loads(args.chunks.read_text(encoding="utf-8"))
     chunks = data["chunks"] if isinstance(data, dict) else data
 
