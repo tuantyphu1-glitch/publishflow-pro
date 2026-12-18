@@ -1,0 +1,25 @@
+{
+  "episode": "mau-nghe-thu-giong",
+  "chunks": [
+    {
+      "id": "m01",
+      "figure": "Warren Buffett",
+      "axis": "context",
+      "caption_text": "Có một điều ít ai để ý: phần lớn tài sản của Warren Buffett đến sau tuổi sáu mươi lăm. Không phải vì ông bỗng giỏi hơn, mà vì ông đã kiên nhẫn đủ lâu.",
+      "tts_text": "Có một điều ít ai để ý. [NGẮT 450ms] Phần lớn tài sản của Uốt-ren Báp-phét đến sau tuổi sáu mươi lăm. [NGẮT 600ms] Không phải vì ông bỗng giỏi hơn, [NGẮT 300ms] mà vì ông đã kiên nhẫn đủ lâu.",
+      "pause_ms": 700,
+      "speed_hint": "steady",
+      "status": "draft"
+    },
+    {
+      "id": "m02",
+      "figure": "Warren Buffett",
+      "axis": "lesson",
+      "caption_text": "Người thắng dài hạn không thắng vì đoán trúng hơn. Mà vì họ ít tự loại mình khỏi cuộc chơi hơn. Còn anh, chị thì sao, mình đang chơi để thắng nhanh, hay để ở lại lâu?",
+      "tts_text": "Người thắng dài hạn không thắng vì đoán trúng hơn. [NGẮT 750ms] Mà vì, họ ít tự loại mình khỏi cuộc chơi hơn. [NGẮT 600ms] Còn anh, chị thì sao? [NGẮT 400ms] Mình đang chơi để thắng nhanh, hay để ở lại lâu?",
+      "pause_ms": 0,
+      "speed_hint": "slow",
+      "status": "draft"
+    }
+  ]
+}
