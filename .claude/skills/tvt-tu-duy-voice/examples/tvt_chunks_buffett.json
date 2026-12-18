@@ -1,0 +1,45 @@
+{
+  "episode": "danh-nhan-warren-buffett-demo",
+  "chunks": [
+    {
+      "id": "c01",
+      "figure": "Warren Buffett",
+      "axis": "context",
+      "caption_text": "Năm 1965, Warren Buffett nắm quyền điều hành Berkshire Hathaway, một nhà máy dệt đang đi xuống. Ông không có công nghệ mới, cũng không có lợi thế giá rẻ. Điểm nghẽn thật sự là: tiền nằm trong một ngành đang chết dần.",
+      "tts_text": "Năm một nghìn chín trăm sáu mươi lăm, Uốt-ren Báp-phét nắm quyền điều hành Béc-sơ Ha-tha-uây, một nhà máy dệt đang đi xuống. [NGẮT 400ms] Ông không có công nghệ mới, cũng không có lợi thế giá rẻ. [NGẮT 500ms] Điểm nghẽn thật sự là: tiền nằm trong một ngành đang chết dần.",
+      "pause_ms": 600,
+      "speed_hint": "steady",
+      "status": "draft"
+    },
+    {
+      "id": "c02",
+      "figure": "Warren Buffett",
+      "axis": "mechanism",
+      "caption_text": "Cơ chế của ông không phải đoán thị trường. Ông dùng dòng tiền từ bảo hiểm để mua những doanh nghiệp tốt, giữ rất lâu, và để lãi kép làm phần việc nặng nhất. Kỷ luật nằm ở chỗ: bỏ qua mọi thứ ngoài vòng tròn năng lực.",
+      "tts_text": "Cơ chế của ông không phải đoán thị trường. [NGẮT 450ms] Ông dùng dòng tiền từ bảo hiểm để mua những doanh nghiệp tốt, giữ rất lâu, và để lãi kép làm phần việc nặng nhất. [NGẮT 700ms] Kỷ luật nằm ở chỗ: bỏ qua mọi thứ ngoài vòng tròn năng lực.",
+      "pause_ms": 650,
+      "speed_hint": "slow",
+      "status": "draft"
+    },
+    {
+      "id": "c03",
+      "figure": "Warren Buffett",
+      "axis": "tradeoff",
+      "caption_text": "Cái giá là sự nhàm chán. Có những năm ông đứng ngoài các cơn sốt, bị chê là lỗi thời, chấp nhận chi phí cơ hội khi người khác thắng nhanh hơn. Kiên nhẫn nghe thì đẹp, nhưng sống với nó hàng chục năm thì rất khó.",
+      "tts_text": "Cái giá là sự nhàm chán. [NGẮT 500ms] Có những năm ông đứng ngoài các cơn sốt, bị chê là lỗi thời, chấp nhận chi phí cơ hội khi người khác thắng nhanh hơn. [NGẮT 600ms] Kiên nhẫn nghe thì đẹp, nhưng sống với nó hàng chục năm thì rất khó.",
+      "pause_ms": 850,
+      "speed_hint": "push",
+      "status": "draft"
+    },
+    {
+      "id": "c04",
+      "figure": "Warren Buffett",
+      "axis": "lesson",
+      "caption_text": "Bài học ở đây không phải là chọn cổ phiếu giỏi hơn. Người thắng dài hạn không thắng vì đoán trúng hơn. Mà vì họ ít tự loại mình khỏi cuộc chơi hơn. Hãy giữ mình ở lại đủ lâu để lãi kép kịp làm việc.",
+      "tts_text": "Bài học ở đây không phải là chọn cổ phiếu giỏi hơn. [NGẮT 500ms] Người thắng dài hạn không thắng vì đoán trúng hơn. [NGẮT 750ms] Mà vì — [NHẤN] họ ít tự loại mình khỏi cuộc chơi hơn. [NGẮT 600ms] Hãy giữ mình ở lại đủ lâu để lãi kép kịp làm việc.",
+      "pause_ms": 0,
+      "speed_hint": "slow",
+      "status": "draft"
+    }
+  ]
+}
