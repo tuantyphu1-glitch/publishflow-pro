@@ -41,41 +41,44 @@ const ban = (x, y) => tron(x, y, 27, DA);
 const giay = (x, mau) => khoi(`M${x - 48} 0 C${x - 52} -55 ${x + 52} -55 ${x + 48} 0 z`, mau);
 
 function nam() {
-  return duong('M-48 -225 L-55 -40', '#3d4b66', 52) + duong('M48 -225 L55 -40', '#3d4b66', 52)
+  return duong('M-42 -440 L-50 -240 L-55 -40', '#3d4b66', 50) + duong('M42 -440 L50 -240 L55 -40', '#3d4b66', 50)
     + giay(-62, '#7a4a32') + giay(62, '#7a4a32')
-    + khoi('M-100 -455 Q0 -490 100 -455 L128 -170 Q0 -145 -128 -170 z', '#ffffff')
-    + khoi('M-52 -468 L52 -468 L14 -250 L-14 -250 z', '#1fa59a')
-    + net('M0 -250 L0 -158', 6) + net('M-92 -258 h50', 6) + net('M44 -258 h50', 6)
-    + net('M-52 -466 C-70 -370 -55 -325 -35 -322', 10) + net('M52 -466 C75 -400 70 -370 62 -345', 10)
-    + tron(-32, -312, 19, '#b9c6cf') + tron(61, -330, 11, '#b9c6cf')
-    + duong('M-95 -425 L-150 -330 L-135 -235', '#ffffff', 46) + ban(-134, -215)
-    + duong('M95 -425 L180 -365 L195 -465', '#ffffff', 46)
-    + duong('M197 -488 L199 -545', DA, 17) + ban(196, -486);
+    + duong('M0 -770 L0 -715', DA, 34)
+    + khoi('M-82 -730 Q0 -758 82 -730 L70 -550 L104 -330 Q0 -310 -104 -330 L-70 -550 z', '#ffffff')
+    + khoi('M-40 -742 L40 -742 L11 -520 L-11 -520 z', '#1fa59a')
+    + net('M0 -520 L0 -318', 6) + net('M-76 -430 h40', 6) + net('M36 -430 h40', 6)
+    + net('M-40 -740 C-56 -660 -46 -615 -30 -612', 9) + net('M40 -740 C58 -680 55 -655 48 -630', 9)
+    + tron(-28, -603, 16, '#b9c6cf') + tron(47, -616, 9, '#b9c6cf')
+    + duong('M-76 -705 L-122 -575 L-130 -440', '#ffffff', 36) + ban(-131, -418)
+    + duong('M76 -705 L145 -605 L165 -720', '#ffffff', 36)
+    + duong('M167 -745 L169 -800', DA, 15) + ban(166, -743);
 }
 
 function nu() {
-  return duong('M-44 -200 L-52 -40', '#35507a', 46) + duong('M44 -200 L52 -40', '#35507a', 46)
-    + giay(-60, '#ffffff') + giay(60, '#ffffff')
-    + khoi('M-85 -455 Q0 -488 85 -455 L100 -200 Q0 -180 -100 -200 z', '#ff7f6e')
-    + net('M-40 -466 Q0 -425 40 -466', 8)
-    + `<path d="M0 -335 C-55 -372 -28 -418 0 -385 C28 -418 55 -372 0 -335 z" fill="#fff"/>`
-    + duong('M-80 -425 L-145 -340 L-92 -290', '#ff7f6e', 40)
-    + duong('M80 -425 L155 -345 L190 -420', '#ff7f6e', 40)
+  return duong('M-36 -440 L-44 -240 L-50 -40', '#35507a', 42) + duong('M36 -440 L44 -240 L50 -40', '#35507a', 42)
+    + giay(-57, '#ffffff') + giay(57, '#ffffff')
+    + duong('M0 -770 L0 -715', DA, 30)
+    + khoi('M-70 -728 Q0 -756 70 -728 L50 -560 L80 -405 Q0 -385 -80 -405 L-50 -560 z', '#ff7f6e')
+    + net('M-30 -740 Q0 -705 30 -740', 8)
+    + `<path d="M0 -620 C-42 -648 -22 -684 0 -658 C22 -684 42 -648 0 -620 z" fill="#fff"/>`
+    + duong('M-66 -704 L-125 -590 L-70 -515', '#ff7f6e', 30)
+    + duong('M66 -704 L128 -600 L162 -680', '#ff7f6e', 30)
     // táo
-    + khoi('M205 -490 C250 -515 278 -465 252 -425 C235 -398 220 -418 205 -415 C190 -418 175 -398 158 -425 C132 -465 160 -515 205 -490 z', '#e5484d')
-    + net('M205 -490 q0 -20 10 -30', 7) + khoi('M214 -515 q25 -22 45 -4 q-22 20 -45 4 z', '#5cb85c')
-    + ban(197, -418) + ban(-85, -285);
+    + `<g transform="translate(35 -265)">`
+    + khoi('M140 -490 C175 -508 195 -470 176 -442 C164 -423 154 -437 143 -435 C132 -437 122 -423 110 -442 C92 -470 110 -508 140 -490 z', '#e5484d')
+    + net('M143 -490 q0 -15 8 -23', 7) + khoi('M150 -501 q18 -16 32 -3 q-16 15 -32 3 z', '#5cb85c') + `</g>`
+    + ban(170, -690) + ban(-66, -512);
 }
 
 const nhanVat = (gioi, x, y, s = 1, cam = 'thuong') =>
-  `<g transform="translate(${x} ${y}) scale(${s})">${gioi === 'nam' ? nam() : nu()}<g transform="translate(0 -610)">${dau(gioi, cam)}</g></g>`;
+  `<g transform="translate(${x} ${y}) scale(${s})">${gioi === 'nam' ? nam() : nu()}<g transform="translate(0 -838) scale(.54)">${dau(gioi, cam)}</g></g>`;
 const chu = (x, y, t, size, mau = NET, w = 800) => `<text x="${x}" y="${y}" font-family="Inter, DejaVu Sans" font-size="${size}" font-weight="${w}" fill="${mau}" text-anchor="middle">${t}</text>`;
 
 function bang() {
   const cot = (gioi, x, nen, ten, vai) => {
     let g = `<rect x="${x}" y="130" width="910" height="920" rx="36" fill="${nen}"/>`
       + `<ellipse cx="${x + 300}" cy="925" rx="210" ry="24" fill="#000" opacity=".12"/>`
-      + nhanVat(gioi, x + 300, 920, 0.93)
+      + nhanVat(gioi, x + 300, 930, 0.83)
       + chu(x + 300, 985, ten, 46) + chu(x + 300, 1025, vai, 28, '#4a5b6b', 500);
     [['vui', 'Vui'], ['ngacnhien', 'Ngạc nhiên'], ['lolang', 'Lo lắng']].forEach(([c, t], i) => {
       const cy = 320 + i * 270;
@@ -93,8 +96,8 @@ function bang() {
 const svg = (w, h, than) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${than}</svg>`;
 const tep = {
   'bang-nhan-vat': [1920, 1080, bang()],
-  'bac-si-minh': [600, 900, nhanVat('nam', 300, 860)],
-  'chi-an': [600, 900, nhanVat('nu', 300, 860)],
+  'bac-si-minh': [600, 1000, nhanVat('nam', 300, 970)],
+  'chi-an': [600, 1000, nhanVat('nu', 300, 970)],
 };
 
 (async () => {
