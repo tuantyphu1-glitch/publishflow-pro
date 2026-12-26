@@ -3,13 +3,20 @@ const fs = require('fs');
 const { spawn, execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
-const TAM = process.argv[2], XEM = process.argv[3] === 'xem', FPS = 30;
+const TAM = process.argv[2], XEM = process.argv.includes('xem'), FPS = 30;
 const goc = fs.readFileSync(`${__dirname}/ve-nhan-vat.js`, 'utf8');
 const VE = new Function(goc.slice(goc.indexOf('const NET'), goc.indexOf('const chu =')) + 'return { nhanVat };')();
 const CANH = JSON.parse(fs.readFileSync(`${__dirname}/loi-ngat.json`, 'utf8'));
+const NGOAI = process.argv.includes('giong-ngoai');
+const tepAm = (i) => ['wav', 'mp3'].map((d) => `${TAM}/c${String(i).padStart(2, '0')}.${d}`).find((f) => fs.existsSync(f));
 let tong = 0;
 CANH.forEach((c, i) => {
-  const d = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', `${TAM}/c${String(i).padStart(2, '0')}.mp3`]);
+  const d = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', tepAm(i)]);
+  if (NGOAI) {
+    const chu = c.cau.split(' '), dai = chu.join('').length;
+    let qua = 0;
+    c.tu = chu.map((w) => { const moc = d * qua / dai; qua += w.length; return [moc, w.replace(/[,.?!:]/g, '')]; });
+  }
   c.bd = tong; c.dai = d + (i === 3 || i === 9 ? 0.9 : 0.25); tong += c.dai;
 });
 
@@ -148,7 +155,7 @@ function khung(t) {
     for (let i = 0; i < CANH.length; i++) fs.writeFileSync(`${TAM}/x${String(i).padStart(2, '0')}.jpg`, await ve(CANH[i].bd + CANH[i].dai * (i === 3 ? 0.4 : 0.93)));
     await br.close(); return;
   }
-  const am = CANH.flatMap((c, i) => ['-i', `${TAM}/c${String(i).padStart(2, '0')}.mp3`]);
+  const am = CANH.flatMap((c, i) => ['-i', tepAm(i)]);
   const loc = CANH.map((c, i) => `[${i + 1}:a]adelay=${Math.round(c.bd * 1000)}:all=1[a${i}]`).join(';') + ';' + CANH.map((c, i) => `[a${i}]`).join('') + `amix=inputs=${CANH.length}:normalize=0,loudnorm=I=-16:TP=-1.5,aresample=48000[a]`;
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', ...am, '-filter_complex', loc, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '21', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', `${__dirname}/video-ngat-xiu.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < Math.ceil(tong * FPS); f++) if (!ff.stdin.write(await ve(f / FPS))) await new Promise((r) => ff.stdin.once('drain', r));

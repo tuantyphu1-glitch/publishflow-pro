@@ -1,0 +1,13 @@
+c00|Thấy người ngất xỉu, bạn làm gì đầu tiên?
+c01|Đừng vội đỡ họ ngồi dậy.
+c02|Khi ngất, não đang bị thiếu máu.
+c03|Cơ thể mất thăng bằng, rồi ngã xuống.
+c04|Hãy đặt người bệnh nằm ngửa, ở nơi thoáng.
+c05|Phụ nữ mang thai thì cho nằm nghiêng.
+c06|Kiểm tra xem họ còn thở không.
+c07|Nếu không thở, gọi một một năm và ép tim ngay.
+c08|Nếu thở bình thường, không chấn thương, hãy kê chân cao khoảng ba mươi phân.
+c09|Máu sẽ về não dễ hơn.
+c10|Đừng tạt nước, đừng cho ăn uống khi chưa tỉnh.
+c11|Quá một phút chưa tỉnh, đau ngực hay co giật, gọi ngay một một năm.
+c12|Khi tỉnh, cho ngồi dậy thật từ từ.
